@@ -1,18 +1,23 @@
 import os
 
+# === 1. KONSTANTA & LIST WAJIB ===
+# Bobot nilai akhir & batas kehadiran (ubah di sini saat demo)
 ASSIGNMENT_WEIGHT = 0.20
 MIDTERM_WEIGHT = 0.30
 FINAL_EXAM_WEIGHT = 0.50
 TOTAL_MEETINGS = 14
 MIN_ATTENDANCE = 11
 
+# Lokasi file .txt di folder yang sama dengan skrip
 DATA_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data_mahasiswa.txt")
 
+# List huruf mutu, batas bawah, dan penghitung distribusi nilai
 grade_names = ["A", "A-", "B+", "B", "B-", "C+", "C", "D", "E"]
 grade_limits = [85, 80, 75, 70, 65, 60, 55, 45, 0]
 grade_count = [0, 0, 0, 0, 0, 0, 0, 0, 0]
 
 
+# === 2. DATA AWAL & FILE .TXT ===
 def get_default_students():
     """Return initial student list as specified in Bagian C."""
     return [
@@ -61,6 +66,8 @@ def save_students(filepath, students):
             file.write(row)
 
 
+# === 3. VALIDASI INPUT ===
+# Loop ulang sampai user memasukkan angka valid sesuai rentang (anti-crash)
 def get_valid_number(prompt, min_val, max_val, is_float=False):
     """Prompt user for a valid number within [min_val, max_val] without crashing."""
     while True:
@@ -110,6 +117,7 @@ def get_non_empty_text(prompt):
         return text
 
 
+# === 4. LOGIKA PERHITUNGAN ===
 def calculate_final_score(assignment, midterm, final_exam):
     """Calculate weighted final score rounded to 2 decimal places."""
     score = (
@@ -125,9 +133,11 @@ def determine_grade(final_score, attendance):
     Determine base grade, display grade, and pass/fail status.
     Attendance is checked first before score-based grade thresholds.
     """
+    # Cek kehadiran dulu sebelum menentukan huruf mutu dari nilai
     if attendance < MIN_ATTENDANCE:
         return "E", "E (kehadiran)", "TIDAK LULUS"
 
+    # Urutan if/elif harus menurun dari batas tertinggi (85) ke terendah (45)
     if final_score >= grade_limits[0]:
         base_grade = grade_names[0]
     elif final_score >= grade_limits[1]:
@@ -151,6 +161,7 @@ def determine_grade(final_score, attendance):
     return base_grade, base_grade, status
 
 
+# === 5. FITUR MENU ===
 def show_menu():
     """Display main application menu."""
     print("\n=== SISTEM PENGOLAHAN NILAI MAHASISWA ===")
@@ -265,6 +276,7 @@ def show_class_statistics(students):
         print("Data mahasiswa masih kosong. Statistik tidak dapat dihitung.")
         return
 
+    # Reset grade_count setiap kali statistik dibuka agar tidak menumpuk
     for i in range(len(grade_count)):
         grade_count[i] = 0
 
@@ -324,6 +336,7 @@ def show_top_three(students):
         print("Data mahasiswa masih kosong.")
         return
 
+    # Cari nilai tertinggi 3 kali tanpa sort(); skip yang hadir < 11
     selected_indices = []
     for rank in range(1, 4):
         best_index = -1
@@ -373,6 +386,7 @@ def delete_student(students):
         print("Penghapusan dibatalkan.")
 
 
+# === 6. PROGRAM UTAMA ===
 def main():
     """Main program loop."""
     students = load_students(DATA_FILE)
