@@ -1,6 +1,6 @@
 import os
 
-# === 1. KONSTANTA & LIST WAJIB ===
+# 1. KONSTANTA & LIST WAJIB
 # Bobot nilai akhir & batas kehadiran (ubah di sini saat demo)
 ASSIGNMENT_WEIGHT = 0.20
 MIDTERM_WEIGHT = 0.30
@@ -17,7 +17,7 @@ grade_limits = [85, 80, 75, 70, 65, 60, 55, 45, 0]
 grade_count = [0, 0, 0, 0, 0, 0, 0, 0, 0]
 
 
-# === 2. DATA AWAL & FILE .TXT ===
+# 2. DATA AWAL & FILE .TXT
 def get_default_students():
     """Return initial student list as specified in Bagian C."""
     return [
@@ -66,7 +66,7 @@ def save_students(filepath, students):
             file.write(row)
 
 
-# === 3. VALIDASI INPUT ===
+# 3. VALIDASI INPUT
 # Loop ulang sampai user memasukkan angka valid sesuai rentang (anti-crash)
 def get_valid_number(prompt, min_val, max_val, is_float=False):
     """Prompt user for a valid number within [min_val, max_val] without crashing."""
@@ -117,7 +117,7 @@ def get_non_empty_text(prompt):
         return text
 
 
-# === 4. LOGIKA PERHITUNGAN ===
+# 4. LOGIKA PERHITUNGAN
 def calculate_final_score(assignment, midterm, final_exam):
     """Calculate weighted final score rounded to 2 decimal places."""
     score = (
@@ -161,7 +161,7 @@ def determine_grade(final_score, attendance):
     return base_grade, base_grade, status
 
 
-# === 5. FITUR MENU ===
+# 5. FITUR MENU
 def show_menu():
     """Display main application menu."""
     print("\n=== SISTEM PENGOLAHAN NILAI MAHASISWA ===")
@@ -386,7 +386,7 @@ def delete_student(students):
         print("Penghapusan dibatalkan.")
 
 
-# === 6. PROGRAM UTAMA ===
+# 6. PROGRAM UTAMA
 def main():
     """Main program loop."""
     students = load_students(DATA_FILE)
