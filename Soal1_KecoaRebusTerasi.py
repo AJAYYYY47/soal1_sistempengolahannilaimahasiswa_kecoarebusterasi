@@ -9,7 +9,7 @@ TOTAL_MEETINGS = 14
 MIN_ATTENDANCE = 11
 
 # Lokasi file .txt di folder yang sama dengan skrip
-DATA_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data_mahasiswa.txt")
+DATA_FILE = "data_mahasiswa.txt"
 
 # List huruf mutu, batas bawah, dan penghitung distribusi nilai
 grade_names = ["A", "A-", "B+", "B", "B-", "C+", "C", "D", "E"]
