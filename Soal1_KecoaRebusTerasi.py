@@ -19,7 +19,6 @@ grade_count = [0, 0, 0, 0, 0, 0, 0, 0, 0]
 
 # 2. DATA AWAL & FILE .TXT
 def get_default_students():
-    """Return initial student list as specified in Bagian C."""
     return [
         ["2531001", "Andi", 80, 75, 88, 14],
         ["2531002", "Siti", 90, 85, 92, 13],
@@ -31,7 +30,6 @@ def get_default_students():
 
 
 def load_students(filepath):
-    """Load students from .txt file if it exists; otherwise use default data."""
     if not os.path.exists(filepath):
         return get_default_students()
 
@@ -59,7 +57,6 @@ def load_students(filepath):
 
 
 def save_students(filepath, students):
-    """Save all student records to a .txt file."""
     with open(filepath, "w", encoding="utf-8") as file:
         for student in students:
             row = f"{student[0]}|{student[1]}|{student[2]}|{student[3]}|{student[4]}|{student[5]}\n"
@@ -69,7 +66,6 @@ def save_students(filepath, students):
 # 3. VALIDASI INPUT
 # Loop ulang sampai user memasukkan angka valid sesuai rentang (anti-crash)
 def get_valid_number(prompt, min_val, max_val, is_float=False):
-    """Prompt user for a valid number within [min_val, max_val] without crashing."""
     while True:
         raw_input = input(prompt).strip()
         try:
@@ -86,7 +82,6 @@ def get_valid_number(prompt, min_val, max_val, is_float=False):
 
 
 def find_student_index_by_npm(students, npm):
-    """Return index of student with matching NPM, or -1 if not found."""
     target = npm.strip()
     for index, student in enumerate(students):
         if student[0] == target:
@@ -95,7 +90,6 @@ def find_student_index_by_npm(students, npm):
 
 
 def get_valid_npm(students):
-    """Prompt until user enters a unique 7-digit numeric NPM."""
     while True:
         npm = input("Masukkan NPM (7 digit angka): ").strip()
         if len(npm) != 7 or not npm.isdigit():
@@ -108,7 +102,6 @@ def get_valid_npm(students):
 
 
 def get_non_empty_text(prompt):
-    """Prompt until user enters non-empty text."""
     while True:
         text = input(prompt).strip()
         if not text:
@@ -119,7 +112,6 @@ def get_non_empty_text(prompt):
 
 # 4. LOGIKA PERHITUNGAN
 def calculate_final_score(assignment, midterm, final_exam):
-    """Calculate weighted final score rounded to 2 decimal places."""
     score = (
         ASSIGNMENT_WEIGHT * assignment
         + MIDTERM_WEIGHT * midterm
@@ -129,10 +121,6 @@ def calculate_final_score(assignment, midterm, final_exam):
 
 
 def determine_grade(final_score, attendance):
-    """
-    Determine base grade, display grade, and pass/fail status.
-    Attendance is checked first before score-based grade thresholds.
-    """
     # Cek kehadiran dulu sebelum menentukan huruf mutu dari nilai
     if attendance < MIN_ATTENDANCE:
         return "E", "E (kehadiran)", "TIDAK LULUS"
@@ -163,7 +151,6 @@ def determine_grade(final_score, attendance):
 
 # 5. FITUR MENU
 def show_menu():
-    """Display main application menu."""
     print("\n=== SISTEM PENGOLAHAN NILAI MAHASISWA ===")
     print("1. Lihat daftar nilai")
     print("2. Tambah mahasiswa")
@@ -176,7 +163,6 @@ def show_menu():
 
 
 def display_student_table(student_list):
-    """Print formatted table of students with calculated final score and grade."""
     if not student_list:
         print("\nData mahasiswa masih kosong.")
         return
@@ -201,7 +187,6 @@ def display_student_table(student_list):
 
 
 def add_student(students):
-    """Add a new student with full input validation and save to .txt."""
     print("\n--- Tambah Mahasiswa ---")
     npm = get_valid_npm(students)
     name = get_non_empty_text("Masukkan Nama: ")
@@ -216,7 +201,6 @@ def add_student(students):
 
 
 def update_student_score(students):
-    """Update a specific score or attendance component for an existing student."""
     if not students:
         print("\nData mahasiswa masih kosong.")
         return
@@ -251,7 +235,6 @@ def update_student_score(students):
 
 
 def search_students(students):
-    """Search students by NPM or partial name (case-insensitive)."""
     if not students:
         print("\nData mahasiswa masih kosong.")
         return
@@ -270,7 +253,6 @@ def search_students(students):
 
 
 def show_class_statistics(students):
-    """Compute and display class statistics and grade distribution."""
     print("\n--- Statistik Kelas ---")
     if not students:
         print("Data mahasiswa masih kosong. Statistik tidak dapat dihitung.")
@@ -330,7 +312,6 @@ def show_class_statistics(students):
 
 
 def show_top_three(students):
-    """Display top 3 eligible students using loops without sort() or sorted()."""
     print("\n--- PERINGKAT 3 BESAR ---")
     if not students:
         print("Data mahasiswa masih kosong.")
@@ -364,7 +345,6 @@ def show_top_three(students):
 
 
 def delete_student(students):
-    """Bonus feature: delete a student record by NPM with confirmation."""
     if not students:
         print("\nData mahasiswa masih kosong.")
         return
@@ -388,7 +368,6 @@ def delete_student(students):
 
 # 6. PROGRAM UTAMA
 def main():
-    """Main program loop."""
     students = load_students(DATA_FILE)
 
     while True:
