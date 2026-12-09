@@ -171,7 +171,7 @@ def show_menu():
     print("4. Cari mahasiswa")
     print("5. Statistik kelas")
     print("6. Peringkat 3 besar")
-    print("7. Hapus mahasiswa (Bonus)")
+    print("7. Hapus mahasiswa")
     print("0. Keluar")
 
 
